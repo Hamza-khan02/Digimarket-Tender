@@ -1,0 +1,47 @@
+# dependencies & builds
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# secrets - never commit real credentials
+.env
+.env.*
+!.env.example
+
+# python runtime
+services/extraction-runtime/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+services/extraction-runtime/.engine-baseline.json
+
+# AI assistant sidecar (services/ai-assistant)
+services/ai-assistant/.venv/
+services/ai-assistant/var/
+services/ai-assistant/gateway/config.yaml
+*.egg-info/
+build/
+
+# runtime data (lives in STORAGE_DIR, outside the repo, but just in case)
+storage/
+uploads/
+*.log
+
+# test artefacts
+.test-storage/
+e2e/test-results/
+e2e/playwright-report/
+e2e/.auth/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Playwright output when run from the repo root
+/test-results/

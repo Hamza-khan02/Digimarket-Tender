@@ -1,0 +1,24 @@
+[project]
+name = "prism-extraction-runtime"
+version = "1.0.0"
+description = "PRISM data plane: streams the DGMarket tender extraction engine over a JSONL wire protocol"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = [
+    "gold: needs the engine's client sample package (data/gold)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S603", "S607", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]

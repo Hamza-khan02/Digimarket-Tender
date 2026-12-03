@@ -1,0 +1,197 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* Class-based dark mode (the theme engine toggles .dark on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------------------------
+   Design tokens. Utilities (bg-surface, text-fg-2, bg-accent, ...) resolve to CSS
+   variables, so switching theme / mode / density is a single attribute change.
+   ------------------------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-muted: var(--brand-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 10px 30px -10px rgb(15 23 42 / 0.25), 0 4px 12px -4px rgb(15 23 42 / 0.12);
+}
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-2: #334155;
+  --text-3: #5b6678;
+  --ok: #166534;
+  --ok-soft: #dcfce7;
+  --warn: #92400e;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --row-py: 0.7rem;
+  --radius: 0.75rem;
+  /* chart tokens - validated with the dataviz palette validator (light surface #ffffff) */
+  --viz-valid: #008300;
+  --viz-approved: #2a78d6;
+  --viz-review: #c98500;
+  --viz-rejected: #d03b3b;
+  --viz-neutral: #a3acb9;
+  --viz-series: #2a78d6;
+  --viz-grid: #e8edf3;
+  --viz-axis: #5b6678;
+}
+
+.dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #172033;
+  --surface-3: #22304a;
+  --border: #243044;
+  --border-strong: #33415a;
+  --text: #e8edf5;
+  --text-2: #c2cad8;
+  --text-3: #95a0b3;
+  --ok: #4ade80;
+  --ok-soft: rgb(34 197 94 / 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgb(245 158 11 / 0.14);
+  --bad: #f87171;
+  --bad-soft: rgb(239 68 68 / 0.14);
+  --info: #93c5fd;
+  --info-soft: rgb(59 130 246 / 0.16);
+  /* chart tokens - validated against the dark surface #111827 */
+  --viz-valid: #0ca30c;
+  --viz-approved: #3987e5;
+  --viz-review: #c98500;
+  --viz-rejected: #d03b3b;
+  --viz-neutral: #4b5568;
+  --viz-series: #3987e5;
+  --viz-grid: #1e293b;
+  --viz-axis: #95a0b3;
+}
+
+/* ---- accent themes: brand = sidebar, accent = interactive colour ---------------------- */
+[data-theme='navy'] { --brand: #14213d; --brand-2: #1c2d52; --brand-fg: #f8fafc; --brand-muted: #a9b4cc;
+  --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #e0eaff; --accent-fg: #ffffff; --accent-text: #1d4ed8; }
+[data-theme='ocean'] { --brand: #0b2e43; --brand-2: #0f3d58; --brand-fg: #f0f9ff; --brand-muted: #9cc3d8;
+  --accent: #0369a1; --accent-hover: #075985; --accent-soft: #e0f2fe; --accent-fg: #ffffff; --accent-text: #0369a1; }
+[data-theme='emerald'] { --brand: #062b23; --brand-2: #0a3b30; --brand-fg: #ecfdf5; --brand-muted: #94c9b5;
+  --accent: #047857; --accent-hover: #065f46; --accent-soft: #d1fae5; --accent-fg: #ffffff; --accent-text: #047857; }
+[data-theme='violet'] { --brand: #24104f; --brand-2: #321a68; --brand-fg: #f5f3ff; --brand-muted: #b9addb;
+  --accent: #6d28d9; --accent-hover: #5b21b6; --accent-soft: #ede9fe; --accent-fg: #ffffff; --accent-text: #6d28d9; }
+[data-theme='crimson'] { --brand: #3a0b18; --brand-2: #4d1022; --brand-fg: #fff1f2; --brand-muted: #dba4b1;
+  --accent: #be123c; --accent-hover: #9f1239; --accent-soft: #ffe4e6; --accent-fg: #ffffff; --accent-text: #be123c; }
+[data-theme='amber'] { --brand: #2f1d05; --brand-2: #432a09; --brand-fg: #fffbeb; --brand-muted: #d6bd8f;
+  --accent: #b45309; --accent-hover: #92400e; --accent-soft: #fef3c7; --accent-fg: #ffffff; --accent-text: #92400e; }
+[data-theme='contrast'] { --brand: #000000; --brand-2: #1a1a1a; --brand-fg: #ffffff; --brand-muted: #e5e5e5;
+  --accent: #1d4ed8; --accent-hover: #1e40af; --accent-soft: #dbeafe; --accent-fg: #ffffff; --accent-text: #1e3a8a;
+  --border: #6b7280; --border-strong: #111827; --text-2: #111827; --text-3: #1f2937; }
+
+.dark[data-theme='navy'] { --brand: #0a1226; --brand-2: #121d38; --accent: #3b82f6; --accent-hover: #60a5fa; --accent-soft: rgb(59 130 246 / 0.16); --accent-fg: #0b1120; --accent-text: #93c5fd; }
+.dark[data-theme='ocean'] { --brand: #071f2e; --brand-2: #0b2b40; --accent: #0ea5e9; --accent-hover: #38bdf8; --accent-soft: rgb(14 165 233 / 0.16); --accent-fg: #04121c; --accent-text: #7dd3fc; }
+.dark[data-theme='emerald'] { --brand: #041d17; --brand-2: #082a22; --accent: #10b981; --accent-hover: #34d399; --accent-soft: rgb(16 185 129 / 0.16); --accent-fg: #03140f; --accent-text: #6ee7b7; }
+.dark[data-theme='violet'] { --brand: #170a33; --brand-2: #221048; --accent: #8b5cf6; --accent-hover: #a78bfa; --accent-soft: rgb(139 92 246 / 0.18); --accent-fg: #0f0820; --accent-text: #c4b5fd; }
+.dark[data-theme='crimson'] { --brand: #26070f; --brand-2: #360a16; --accent: #f43f5e; --accent-hover: #fb7185; --accent-soft: rgb(244 63 94 / 0.16); --accent-fg: #1a050a; --accent-text: #fda4af; }
+.dark[data-theme='amber'] { --brand: #1f1303; --brand-2: #2d1c05; --accent: #f59e0b; --accent-hover: #fbbf24; --accent-soft: rgb(245 158 11 / 0.16); --accent-fg: #1a1002; --accent-text: #fcd34d; }
+.dark[data-theme='contrast'] { --bg: #000000; --surface: #000000; --surface-2: #0d0d0d; --surface-3: #262626; --border: #a3a3a3;
+  --border-strong: #ffffff; --text: #ffffff; --text-2: #f5f5f5; --text-3: #e5e5e5; --accent: #facc15; --accent-hover: #fde047;
+  --accent-soft: rgb(250 204 21 / 0.18); --accent-fg: #000000; --accent-text: #fde047; }
+
+/* ---- density & text size ------------------------------------------------------------- */
+[data-density='compact'] { --row-py: 0.4rem; }
+html[data-text='S'] { font-size: 93.75%; }
+html[data-text='L'] { font-size: 106.25%; }
+
+/* ---- base ------------------------------------------------------------------------------ */
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-soft); color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[data-theme='contrast'] a { text-decoration: underline; }
+.tabular { font-variant-numeric: tabular-nums; }
+.min-h-dvh { min-height: 100dvh; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.scrollbar-thin { scrollbar-width: thin; }
+
+/* iOS: inputs under 16px trigger zoom - keep form controls at 16px on touch devices */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- DGMarket AI assistant: JSON colours, reply markdown, streaming caret ------------------ */
+:root { --json-key: #0451a5; --json-str: #116329; --json-num: #a1460a; --json-lit: #6d28d9; --json-punc: #64748b; }
+.dark { --json-key: #9cdcfe; --json-str: #a5e5a0; --json-num: #f5b97a; --json-lit: #c4a7f5; --json-punc: #8b95a5; }
+.dark[data-theme='contrast'], [data-theme='contrast'] { --json-punc: currentColor; }
+.j-key { color: var(--json-key); }
+.j-str { color: var(--json-str); }
+.j-num { color: var(--json-num); }
+.j-lit { color: var(--json-lit); }
+.j-punc { color: var(--json-punc); }
+.ai-md { line-height: 1.65; overflow-wrap: anywhere; }
+.ai-md p { margin: 0.4rem 0; }
+.ai-md ul, .ai-md ol { margin: 0.4rem 0; padding-left: 1.35rem; }
+.ai-md ul { list-style: disc; }
+.ai-md ol { list-style: decimal; }
+.ai-md li { margin: 0.15rem 0; }
+.ai-md strong { color: var(--text); font-weight: 600; }
+.ai-md em { color: var(--text-3); }
+.ai-md code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--surface-3); border-radius: 0.3rem; padding: 0.1rem 0.35rem; }
+.ai-md pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.75rem 1rem; overflow-x: auto; }
+.ai-md pre code { background: transparent; padding: 0; }
+.ai-md a { color: var(--accent-text); text-decoration: underline; }
+.ai-md table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.85em; }
+.ai-md th, .ai-md td { border: 1px solid var(--border); padding: 0.25rem 0.5rem; text-align: left; }
+@keyframes ai-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.ai-caret::after { content: '\258D'; margin-left: 2px; animation: ai-blink 1s step-start infinite; color: var(--text-3); }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slide-in-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-full { box-shadow: none !important; border: 0 !important; }
+}

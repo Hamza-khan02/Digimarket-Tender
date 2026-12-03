@@ -1,0 +1,48 @@
+{
+  "name": "@prism/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PRISM API - control plane (Express 5 modular monolith over SQL Server)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "predev": "node ../../scripts/ensure-env.mjs",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests",
+    "predb:setup": "node ../../scripts/ensure-env.mjs",
+    "db:setup": "node scripts/db-setup.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "seed:admin": "node --env-file-if-exists=.env scripts/seed-admin.js",
+    "user:reset-password": "node --env-file-if-exists=.env scripts/reset-password.js",
+    "openapi": "node --env-file-if-exists=.env scripts/export-openapi.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mssql": "^12.8.1",
+    "multer": "^2.5.0",
+    "otplib": "^12.0.1",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^11.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.12"
+  }
+}
