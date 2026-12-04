@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 sys.dont_write_bytecode = True        # never create __pycache__ inside the engine folder
-DEFAULT_ENGINE = Path(r"C:\Users\hamza\OneDrive\Desktop\DG Market Extraction")
+DEFAULT_ENGINE = Path.home() / "OneDrive" / "Desktop" / "DG Market Extraction"
 os.environ.setdefault("TX_HOME", os.environ.get("ENGINE_HOME", str(DEFAULT_ENGINE)))
 ENGINE_HOME = Path(os.environ["TX_HOME"])
 GOLD_DIR = ENGINE_HOME / "data" / "gold" / "input_matchbox_ai"

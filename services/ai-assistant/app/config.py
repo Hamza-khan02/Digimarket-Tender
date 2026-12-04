@@ -22,7 +22,7 @@ PROJECT_DIR = BACKEND_DIR.parent
 load_dotenv(BACKEND_DIR / ".env", override=False)
 load_dotenv(PROJECT_DIR / ".env", override=False)
 
-DEFAULT_ENGINE_PATH = Path(r"C:\Users\hamza\OneDrive\Desktop\DG Market Extraction")
+DEFAULT_ENGINE_PATH = Path.home() / "OneDrive" / "Desktop" / "DG Market Extraction"
 
 # USD per million tokens: input, output, cache read, cache write (5-minute TTL = 1.25 x input).
 PRICES: dict[str, tuple[float, float, float, float]] = {

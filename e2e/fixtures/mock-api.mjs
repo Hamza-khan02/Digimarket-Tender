@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 /**
  * Fixture API for UI tests. Shapes mirror the real PRISM API responses so the console is
  * exercised exactly as in production (paging meta, ETags, Problem Details, SSE).
@@ -201,7 +202,7 @@ export async function installMockApi(page, { anonymous = false, preferences, out
         body: `event: hello\ndata: {"connectionId":"00000000-0000-4000-8000-000000000001"}\n\nevent: presence\ndata: {"entries":[{"key":"2:t1","tabId":"t1","userId":2,"name":"Rohan Mehta","role":"Reviewer","path":"/tenders/1000","title":"TND-001000 · Supply of Brake Blocks","entityType":"tender","entityId":"1000","editing":true,"since":"${iso(-0.01)}"}]}\n\n` });
     }
     if (/\/attachments\/\d+\/file$/.test(url.pathname)) {
-      const dir = path.join(process.env.ENGINE_HOME ?? 'C:/Users/hamza/OneDrive/Desktop/DG Market Extraction', 'data', 'downloads');
+      const dir = path.join(process.env.ENGINE_HOME ?? path.join(os.homedir(), 'OneDrive', 'Desktop', 'DG Market Extraction'), 'data', 'downloads');
       const pdf = fs.existsSync(dir) ? fs.readdirSync(dir).find((f) => f.endsWith('.pdf')) : null;
       if (!pdf) return route.fulfill({ status: 404, contentType: 'application/problem+json', body: '{"status":404,"code":"ATTACHMENT_FILE_NOT_AVAILABLE"}' });
       return route.fulfill({ status: 200, contentType: 'application/pdf', body: fs.readFileSync(path.join(dir, pdf)) });

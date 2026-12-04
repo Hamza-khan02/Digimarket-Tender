@@ -1,6 +1,6 @@
 # DGMarket AI assistant (PRISM sidecar)
 
-The FastAPI backend of **DGMarket AI**, copied from `C:\Users\hamza\OneDrive\Desktop\AI model\backend`. It turns the five scraper inputs into the validated 72-field DGMarket record. It runs the engine rules, reads attachments with OCR, and optionally does AI gap-filling, translation and CPV coding through the LiteLLM Gateway. The PRISM API starts and supervises it. Don't run it by hand for PRISM.
+The FastAPI backend of **DGMarket AI**, copied from the standalone DGMarket AI backend. It turns the five scraper inputs into the validated 72-field DGMarket record. It runs the engine rules, reads attachments with OCR, and optionally does AI gap-filling, translation and CPV coding through the LiteLLM Gateway. The PRISM API starts and supervises it. Don't run it by hand for PRISM.
 
 ## Setup
 ```powershell
